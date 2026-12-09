@@ -11,4 +11,4 @@ export const firebaseConfig = {
 };
 
 // 你的管理者 ID（README 第 4 步，選填）。填了之後，你點開別人的裝飾就能移除它。
-export const adminIds = [GCiFSNE8hgcRlVKlrCZcBApQQu43];
+export const adminIds = [];

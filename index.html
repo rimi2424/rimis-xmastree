@@ -145,7 +145,7 @@ footer{color:#fff;font-size:13px;text-align:center;padding:0 16px 28px;text-shad
     </div>
   </div>
 </div></div>
-<footer>每人可以掛一個裝飾，之後用同一支手機或電腦打開，就能修改留言或換位置。留言只有 Rimi 看得到。</footer>
+<footer>每人可以掛一個裝飾，之後用同一支手機或電腦打開，就能修改留言或換位置。留言只有 Rimi 看得到。<br><small style="opacity:.7">v3</small></footer>
 
 <script type="module">
 const FB="10.14.1";
@@ -316,7 +316,7 @@ renderPickers();renderForm();
 (async()=>{
   const timer=setTimeout(()=>{$("tip").textContent="載入有點慢…請稍等，或重新整理頁面。"},10000);
   let cfg=null,admins=[];
-  try{const m=await import("./firebase-config.js");cfg=m.firebaseConfig;admins=Array.isArray(m.adminIds)?m.adminIds:[]}catch(e){console.error(e)}
+  try{const m=await import("./firebase-config.js?t="+Date.now());cfg=m.firebaseConfig;admins=Array.isArray(m.adminIds)?m.adminIds:[]}catch(e){console.error(e)}
   let demo=false;
   try{
     if(cfg&&cfg.apiKey&&!cfg.apiKey.startsWith("請")){store=await connectFirebase(cfg,admins)}
@@ -326,7 +326,11 @@ renderPickers();renderForm();
   }
   myId=store.uid;isAdmin=store.admin;
   if(demo){const n=$("note");n.hidden=false;n.textContent="示範模式：還沒連上 Firebase，掛上的裝飾不會存下來。"+(isAdmin?"現在是管理者看到的畫面（看得到所有留言）。":"網址最後加上 #admin 再重新整理，可以預覽管理者看到的畫面。")}
-  if(location.hash==="#admin"&&!demo){const a=$("adminBox");a.hidden=false;a.innerHTML=isAdmin?"你是管理者，看得到所有人的悄悄話。":`你的管理者 ID：<code></code>（貼到 firebase-config.js 的 adminIds 和 Firestore 規則裡）`;const c=a.querySelector("code");if(c)c.textContent=myId}
+  if(location.hash==="#admin"&&!demo){const a=$("adminBox");a.hidden=false;
+    if(isAdmin){a.textContent="你是管理者，看得到所有人的悄悄話。"}
+    else{a.innerHTML=`你的管理者 ID：<code></code>（貼到 firebase-config.js 的 adminIds 和 Firestore 規則裡）`;a.querySelector("code").textContent=myId;
+      if(/ Line\/|FBAN|FBAV|Instagram/.test(navigator.userAgent)){const w=document.createElement("div");w.style.marginTop="6px";w.textContent="提醒：你現在是在 LINE 或其他 App 裡開啟，這個 ID 之後可能會變，建議改用 Safari 或 Chrome 拿 ID。";a.append(w)}}
+    a.scrollIntoView({block:"center"})}
   store.subscribe(list=>{clearTimeout(timer);onItems(list)},e=>{console.error(e);clearTimeout(timer);$("tip").textContent="讀取裝飾時出了點問題，請重新整理。"});
   if(isAdmin)store.subscribeMessages(onMsgs,e=>{console.error(e);setStatus("讀不到留言：請確認 Firestore 規則裡的管理者 ID 跟 firebase-config.js 一樣。")});
   else store.myMessage().then(onMsgs).catch(e=>console.error(e));
