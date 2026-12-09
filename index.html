@@ -145,7 +145,7 @@ footer{color:#fff;font-size:13px;text-align:center;padding:0 16px 28px;text-shad
     </div>
   </div>
 </div></div>
-<footer>每人可以掛一個裝飾，之後用同一支手機或電腦打開，就能修改留言或換位置。留言只有 Rimi 看得到。<br><small style="opacity:.7">v3</small></footer>
+<footer>每人可以掛一個裝飾，之後用同一支手機或電腦打開，就能修改留言或換位置。留言只有 Rimi 看得到。<br><small style="opacity:.7">v4</small></footer>
 
 <script type="module">
 const FB="10.14.1";
@@ -316,16 +316,19 @@ renderPickers();renderForm();
 (async()=>{
   const timer=setTimeout(()=>{$("tip").textContent="載入有點慢…請稍等，或重新整理頁面。"},10000);
   let cfg=null,admins=[];
-  try{const m=await import("./firebase-config.js?t="+Date.now());cfg=m.firebaseConfig;admins=Array.isArray(m.adminIds)?m.adminIds:[]}catch(e){console.error(e)}
+  try{const m=await import("./firebase-config.js?t="+Date.now());cfg=m.firebaseConfig;admins=Array.isArray(m.adminIds)?m.adminIds:[]}
+  catch(e){console.error(e);clearTimeout(timer);const n=$("note");n.hidden=false;
+    n.textContent="設定檔 firebase-config.js 讀不到或有打錯字（常見原因：引號變成中文的「」或彎引號、少了逗號或括號）。錯誤訊息："+(e&&e.message||e);
+    $("tip").textContent="網站設定有問題，暫時不能掛裝飾。";return}
   let demo=false;
   try{
     if(cfg&&cfg.apiKey&&!cfg.apiKey.startsWith("請")){store=await connectFirebase(cfg,admins)}
-    else{store=demoStore();demo=true}
+    else{store=demoStore();demo=true;console.warn("demo mode: apiKey not filled",cfg)}
   }catch(e){
     console.error(e);clearTimeout(timer);$("tip").textContent="連不上資料庫，請稍後重新整理。";setStatus("連不上資料庫：如果你是 Rimi，請確認 Firebase 的匿名登入已經開啟。");return;
   }
   myId=store.uid;isAdmin=store.admin;
-  if(demo){const n=$("note");n.hidden=false;n.textContent="示範模式：還沒連上 Firebase，掛上的裝飾不會存下來。"+(isAdmin?"現在是管理者看到的畫面（看得到所有留言）。":"網址最後加上 #admin 再重新整理，可以預覽管理者看到的畫面。")}
+  if(demo){const n=$("note");n.hidden=false;n.textContent="示範模式：還沒連上 Firebase（firebase-config.js 裡的 apiKey 還沒填），掛上的裝飾不會存下來。"+(isAdmin?"現在是管理者看到的畫面（看得到所有留言）。":"網址最後加上 #admin 再重新整理，可以預覽管理者看到的畫面。")}
   if(location.hash==="#admin"&&!demo){const a=$("adminBox");a.hidden=false;
     if(isAdmin){a.textContent="你是管理者，看得到所有人的悄悄話。"}
     else{a.innerHTML=`你的管理者 ID：<code></code>（貼到 firebase-config.js 的 adminIds 和 Firestore 規則裡）`;a.querySelector("code").textContent=myId;
