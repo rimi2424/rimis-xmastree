@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rimi's Christmas Tree</title>
-<meta name="description" content="來幫 Rimi 裝飾聖誕樹：挑一個裝飾掛上去，留下你的祝福。">
+<meta name="description" content="來幫 Rimi 裝飾聖誕樹：挑一個裝飾掛上去，留一句只有 Rimi 看得到的悄悄話。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: cosy, handmade, a little luxurious — a gift wrapped in tartan with a velvet bow.
    IDEA: a wrapped present: tartan paper everywhere, a velvet ribbon card holding the title, the tree as the gift inside.
-   PICTURE: a tall matte pine under a burgundy velvet bow, strung with twinkling warm lights; friends' ornaments hang on it.
+   PICTURE: a tall matte pine topped with a gold star, wrapped in burgundy velvet ribbon crossing strings of twinkling warm lights.
    COLOUR and TYPE: tartan of red #a3192b / pine #1d4d36 / white; velvet burgundy #7d1528, cream card #f7f0e3, warm light #ffd77a. Playfair Display italic title, Noto Sans TC body.
    LAYOUT: ribbon title card on tartan, tree left and form + messages right; stacked under 860px. */
 :root{color-scheme:light;--cream:#f7f0e3;--cream2:#efe4d0;--ink:#2a1a17;--mute:#6f5a52;--velvet:#7d1528;--red:#a3192b;--pine:#1d4d36;--pine2:#163d2b;--gold:#c99a3e;--light:#ffd77a;--line:#dccbb0}
@@ -72,6 +72,7 @@ textarea:focus,input:focus,button:focus-visible,.pick:focus-visible,.sw:focus-vi
 .list svg{flex:none;width:36px;height:36px}
 .list b{display:block}
 .list p{margin:0;color:var(--mute);overflow-wrap:anywhere;white-space:pre-wrap}
+.list p.lock,.bubble p.lock{font-size:14px;color:var(--mute)}
 .empty{color:var(--mute);cursor:default!important}
 .note{background:#fff6d8;border:1px solid #ecd59a;border-radius:12px;padding:10px 14px;margin-top:16px;font-size:14px;text-align:left}
 .note code{background:#fff;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
@@ -82,17 +83,18 @@ footer{color:#fff;font-size:13px;text-align:center;padding:0 16px 28px;text-shad
 <div class="band"><div class="wrap">
   <header class="ribbon">
     <div class="label"><h1>Rimi's Christmas Tree</h1></div>
-    <p class="label">挑一個裝飾掛到樹上，再留一句祝福給 Rimi。點樹上的裝飾就能看到是誰掛的。</p>
+    <p class="label">挑一個裝飾掛到樹上，再留一句悄悄話給 Rimi。大家都看得到誰掛了裝飾，但留言只有 Rimi 看得到。</p>
     <div class="note" id="note" hidden></div>
   </header>
 
   <div class="main">
     <div class="stage" id="stage">
-      <svg id="tree" viewBox="0 0 400 480" role="img" aria-label="聖誕樹，上面掛著朋友們的裝飾">
+      <svg id="tree" viewBox="0 -34 400 514" role="img" aria-label="聖誕樹，上面掛著朋友們的裝飾">
         <defs>
           <linearGradient id="t1" x1="0" x2="1"><stop offset="0" stop-color="#245c40"/><stop offset=".55" stop-color="#357152"/><stop offset="1" stop-color="#1c4b34"/></linearGradient>
           <linearGradient id="t2" x1="0" x2="1"><stop offset="0" stop-color="#1d5038"/><stop offset=".55" stop-color="#2c6748"/><stop offset="1" stop-color="#163f2c"/></linearGradient>
           <radialGradient id="vel" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#a6273d"/><stop offset=".6" stop-color="#7d1528"/><stop offset="1" stop-color="#4e0b18"/></radialGradient>
+          <linearGradient id="star" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d9a441"/></linearGradient>
           <radialGradient id="halo"><stop offset="0" stop-color="#ffd77a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd77a" stop-opacity="0"/></radialGradient>
           <pattern id="gp" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#a3192b"/><rect width="8" height="3" y="2.5" fill="#1d4d36" opacity=".7"/><rect width="3" height="8" x="2.5" fill="#1d4d36" opacity=".55"/><rect width="8" height=".8" y="6.5" fill="#fff" opacity=".6"/></pattern>
         </defs>
@@ -103,16 +105,14 @@ footer{color:#fff;font-size:13px;text-align:center;padding:0 16px 28px;text-shad
         <path d="M200 190 L362 396 Q330 404 300 396 Q270 406 240 397 Q210 407 180 397 Q150 406 120 397 Q90 405 60 397 Q38 402 38 396 Z" fill="url(#t2)"/>
         <path d="M200 100 L308 262 Q285 270 262 262 Q240 271 216 263 Q192 271 170 263 Q146 270 124 262 Q104 268 92 262 Z" fill="url(#t1)"/>
         <path d="M200 40 L272 150 Q255 157 236 150 Q218 158 200 151 Q182 158 164 150 Q146 157 128 150 Z" fill="url(#t1)"/>
+        <g id="ribbons"></g>
         <g id="lights"></g>
         <g id="orns"></g>
         <g id="ghost" opacity=".75"></g>
-        <g transform="translate(200 40)">
-          <path d="M-4 0 C-30 -30 -54 -12 -44 4 C-36 16 -14 8 -4 0Z" fill="url(#vel)"/>
-          <path d="M4 0 C30 -30 54 -12 44 4 C36 16 14 8 4 0Z" fill="url(#vel)"/>
-          <path d="M-6 4 C-14 24 -22 40 -26 52 L-14 48 L-8 58 C-4 40 -2 22 -2 6Z" fill="url(#vel)"/>
-          <path d="M6 4 C14 24 22 40 26 52 L14 48 L8 58 C4 40 2 22 2 6Z" fill="url(#vel)"/>
-          <ellipse rx="9" ry="8" fill="#6a1022"/><ellipse rx="5" ry="4" cx="-2" cy="-2" fill="#a6273d" opacity=".7"/>
-          <path d="M-36 -6 C-30 -14 -20 -14 -12 -6" stroke="#c2405a" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>
+        <g transform="translate(200 34)">
+          <circle r="34" fill="url(#halo)" class="bulb" style="animation-duration:3.2s"/>
+          <path d="M0 -24 L6.5 -8 L23 -7.5 L10.5 3 L14.5 20 L0 10.5 L-14.5 20 L-10.5 3 L-23 -7.5 L-6.5 -8Z" fill="url(#star)" stroke="#fff1c2" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M0 -15 L2 -6" stroke="#fffbe8" stroke-width="2" stroke-linecap="round" opacity=".8"/>
         </g>
       </svg>
       <div class="tip" id="tip">正在載入大家的裝飾…</div>
@@ -125,10 +125,11 @@ footer{color:#fff;font-size:13px;text-align:center;padding:0 16px 28px;text-shad
         <div class="picks" id="kinds" role="group" aria-labelledby="kl"></div>
         <label id="cl">顏色</label>
         <div class="picks" id="colors" role="group" aria-labelledby="cl"></div>
-        <label for="msg">想對 Rimi 說的話</label>
+        <label for="msg">想對 Rimi 說的悄悄話</label>
         <textarea id="msg" maxlength="140" placeholder="聖誕快樂！今年謝謝你…"></textarea>
         <label for="nm">署名</label>
-        <input type="text" id="nm" maxlength="20" placeholder="你的名字或暱稱">
+        <input type="text" id="nm" maxlength="20" placeholder="你的名字或暱稱（大家看得到）">
+        <div class="where">留言只有你自己和 Rimi 看得到，其他人只會看到你的名字和裝飾。</div>
         <div class="where" id="where"></div>
         <div class="row">
           <button class="btn" id="save" disabled>掛上去</button>
@@ -138,53 +139,58 @@ footer{color:#fff;font-size:13px;text-align:center;padding:0 16px 28px;text-shad
         <div class="note" id="adminBox" hidden></div>
       </section>
       <section class="panel">
-        <h2>樹上的祝福 <span class="count" id="count"></span></h2>
+        <h2><span id="listTitle">誰掛了裝飾</span> <span class="count" id="count"></span></h2>
         <ul class="list" id="list"><li class="empty">還沒有人掛裝飾，來當第一個吧！</li></ul>
       </section>
     </div>
   </div>
 </div></div>
-<footer>每人可以掛一個裝飾，之後用同一支手機或電腦打開，就能修改留言或換位置。</footer>
+<footer>每人可以掛一個裝飾，之後用同一支手機或電腦打開，就能修改留言或換位置。留言只有 Rimi 看得到。</footer>
 
 <script type="module">
 const FB="10.14.1";
-const KINDS=[["bear","小熊"],["gift","禮物盒"],["ball","彩球"],["heart","愛心"],["snow","雪花"]];
-const COLORS=[["#8e1a2f","絲絨紅"],["#2c6748","松綠"],["#f3ecdf","奶油白"],["#c99a3e","金"],["#d98a94","玫瑰粉"],["#a8693a","焦糖"]];
+const KINDS=[["gift","禮物盒"],["ball","彩球"],["heart","愛心"],["snow","雪花"],["bow","蝴蝶結"]];
+const COLORS=[["#b5bd8a","淺橄欖綠"],["#f4c2cc","淺粉紅"],["#c62f3e","紅"],["#f3ecdf","米白"]];
 const KSET=new Set(KINDS.map(k=>k[0])),CSET=new Set(COLORS.map(c=>c[0]));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const light=c=>c==="#f3ecdf";
+const RED="#c62f3e";
 
 function shape(kind,c){
-  const edge=light(c)?"#b9a88c":"#0004";
+  const edge=c===RED?"#0004":"#8a7a62";
+  const accent=c===RED?"#f3ecdf":RED;
   switch(kind){
-    case"bear":{const m=light(c)?"#fff":"#f3ddc0";return `<circle cx="-9" cy="-10" r="5.5" fill="${c}" stroke="${edge}"/><circle cx="9" cy="-10" r="5.5" fill="${c}" stroke="${edge}"/><circle cx="-9" cy="-10" r="2.5" fill="${m}"/><circle cx="9" cy="-10" r="2.5" fill="${m}"/><circle r="12" fill="${c}" stroke="${edge}"/><ellipse cy="4" rx="6" ry="4.5" fill="${m}"/><circle cx="-4.5" cy="-2" r="1.6" fill="#2a1a17"/><circle cx="4.5" cy="-2" r="1.6" fill="#2a1a17"/><ellipse cy="2.5" rx="2" ry="1.4" fill="#2a1a17"/><path d="M-6 12 h12 l-6 4z" fill="#8e1a2f"/>`}
-    case"gift":{const r=c==="#8e1a2f"?"#c99a3e":"#8e1a2f";return `<rect x="-11" y="-7" width="22" height="19" rx="2" fill="${c}" stroke="${edge}"/><rect x="-2" y="-7" width="4" height="19" fill="${r}"/><rect x="-11" y="0" width="22" height="3" fill="${r}"/><path d="M0 -7 C-9 -16 -13 -7 0 -7 C13 -7 9 -16 0 -7" fill="none" stroke="${r}" stroke-width="2.6"/>`}
+    case"gift":return `<rect x="-11" y="-7" width="22" height="19" rx="2" fill="${c}" stroke="${edge}"/><rect x="-2" y="-7" width="4" height="19" fill="${accent}"/><rect x="-11" y="0" width="22" height="3" fill="${accent}"/><path d="M0 -7 C-9 -16 -13 -7 0 -7 C13 -7 9 -16 0 -7" fill="none" stroke="${accent}" stroke-width="2.6"/>`;
     case"heart":return `<path d="M0 12 C-14 2 -14 -12 -6 -12 C-2 -12 0 -8 0 -6 C0 -8 2 -12 6 -12 C14 -12 14 2 0 12Z" fill="${c}" stroke="${edge}"/><circle cx="-6" cy="-6" r="2.4" fill="#fff9"/>`;
-    case"snow":{const s=light(c)?"#ffffff":c,arms=[0,60,120].map(a=>`<path transform="rotate(${a})" d="M0 -13 V13 M-4 -10 L0 -6 L4 -10 M-4 10 L0 6 L4 10"/>`).join("");return (light(c)?`<g stroke="#a8977a" stroke-width="4.4" stroke-linecap="round" fill="none">${arms}</g>`:"")+`<g stroke="${s}" stroke-width="2.6" stroke-linecap="round" fill="none">${[0,60,120].map(a=>`<path transform="rotate(${a})" d="M0 -13 V13 M-4 -10 L0 -6 L4 -10 M-4 10 L0 6 L4 10"/>`).join("")}</g><circle r="2.5" fill="${s}"/>`}
-    default:return `<rect x="-4" y="-16" width="8" height="5" rx="1" fill="#c99a3e"/><circle r="12" fill="${c}" stroke="${edge}"/><path d="M-12 1 Q0 6 12 1" stroke="#fff6" stroke-width="2" fill="none"/><circle cx="-4" cy="-4" r="3.4" fill="#fff9"/>`;
+    case"snow":{const arms=[0,60,120].map(a=>`<path transform="rotate(${a})" d="M0 -13 V13 M-4 -10 L0 -6 L4 -10 M-4 10 L0 6 L4 10"/>`).join("");
+      return `<g stroke="${edge}" stroke-width="4.6" stroke-linecap="round" fill="none">${arms}</g><g stroke="${c}" stroke-width="2.6" stroke-linecap="round" fill="none">${arms}</g><circle r="2.6" fill="${c}" stroke="${edge}" stroke-width=".8"/>`}
+    case"bow":return `<path d="M-2 0 C-14 -14 -18 -2 -16 4 C-13 10 -6 6 -2 0Z" fill="${c}" stroke="${edge}"/><path d="M2 0 C14 -14 18 -2 16 4 C13 10 6 6 2 0Z" fill="${c}" stroke="${edge}"/><path d="M-3 2 L-9 15 L-5 13 L-3 16 L0 3Z M3 2 L9 15 L5 13 L3 16 L0 3Z" fill="${c}" stroke="${edge}"/><ellipse rx="4" ry="3.6" fill="${c}" stroke="${edge}"/><path d="M-12 -4 C-10 -7 -7 -6 -5 -3" stroke="#fff8" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+    default:return `<rect x="-4" y="-16" width="8" height="5" rx="1" fill="#c99a3e"/><circle r="12" fill="${c}" stroke="${edge}"/><path d="M-12 1 Q0 6 12 1" stroke="${accent}" stroke-width="2" fill="none" opacity=".7"/><circle cx="-4" cy="-4" r="3.4" fill="#fff9"/>`;
   }
 }
 const icon=(k,c)=>`<svg viewBox="-18 -18 36 36" aria-hidden="true">${shape(k,c)}</svg>`;
-const kindName=k=>(KINDS.find(x=>x[0]===k)||KINDS[2])[1];
+const kindName=k=>(KINDS.find(x=>x[0]===k)||KINDS[1])[1];
 
-// Twinkling warm light strings along three garlands
+// Burgundy velvet ribbon and twinkling warm lights, crossing on every tier
 (()=>{
-  const lines=[[[128,132],[200,152],[268,124]],[[100,244],[200,282],[302,232]],[[64,376],[200,414],[350,350]]];
+  const q=(a,m,b,t)=>[(1-t)**2*a[0]+2*(1-t)*t*m[0]+t*t*b[0],(1-t)**2*a[1]+2*(1-t)*t*m[1]+t*t*b[1]];
+  const ribbons=[[[244,112],[205,140],[136,146]],[[266,200],[195,245],[104,256]],[[284,300],[190,365],[52,390]]];
+  const lights=[[[152,118],[200,140],[262,144]],[[134,200],[205,250],[296,254]],[[116,300],[210,370],[350,388]]];
+  $("ribbons").innerHTML=ribbons.map(([a,m,b])=>{const d=`M${a} Q${m} ${b}`;return `<path d="${d}" fill="none" stroke="#4e0b18" stroke-width="9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#8e1a2f" stroke-width="6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#b8384f" stroke-width="1.4" stroke-linecap="round" opacity=".55" transform="translate(0 -1.6)"/>`}).join("");
   let out="",i=0;
-  for(const [a,m,b] of lines){
-    const pts=[];for(let t=0;t<=1.0001;t+=1/14){const x=(1-t)**2*a[0]+2*(1-t)*t*m[0]+t*t*b[0],y=(1-t)**2*a[1]+2*(1-t)*t*m[1]+t*t*b[1];pts.push([x,y])}
+  for(const [a,m,b] of lights){
     out+=`<path d="M${a} Q${m} ${b}" fill="none" stroke="#2a1a17" stroke-width="1" opacity=".6"/>`;
-    out+=pts.map(([x,y])=>{const d=((i++*0.37)%2.4).toFixed(2);return `<g class="bulb" style="animation-delay:-${d}s"><circle cx="${x.toFixed(1)}" cy="${(y+3).toFixed(1)}" r="9" fill="url(#halo)"/><circle cx="${x.toFixed(1)}" cy="${(y+3).toFixed(1)}" r="2.8" fill="#ffd77a"/></g>`}).join("");
+    for(let k=0;k<=12;k++){const [x,y]=q(a,m,b,k/12);const d=((i++*0.37)%2.4).toFixed(2);
+      out+=`<g class="bulb" style="animation-delay:-${d}s"><circle cx="${x.toFixed(1)}" cy="${(y+3).toFixed(1)}" r="9" fill="url(#halo)"/><circle cx="${x.toFixed(1)}" cy="${(y+3).toFixed(1)}" r="2.8" fill="#ffd77a"/></g>`}
   }
   $("lights").innerHTML=out;
 })();
 
 function onTree(x,y){
-  return [[40,150,72],[100,262,108],[190,396,162]].some(([t,b,h])=>y>t+26&&y<b-4&&Math.abs(x-200)<(y-t)/(b-t)*h-8);
+  return [[40,150,72],[100,262,108],[190,396,162]].some(([t,b,h])=>y>t+22&&y<b-4&&Math.abs(x-200)<(y-t)/(b-t)*h-8);
 }
 
-let kind="bear",color=COLORS[0][0],pos=null,items=[],myId=null,isAdmin=false,store=null,mine=null,openId=null,busy=false;
+let kind="gift",color=COLORS[2][0],pos=null,items=[],msgs=new Map(),myId=null,isAdmin=false,store=null,mine=null,openId=null,busy=false;
 
 function renderPickers(){
   $("kinds").innerHTML=KINDS.map(([k,n])=>`<button class="pick" data-k="${k}" aria-pressed="${k===kind}" aria-label="${n}" title="${n}">${icon(k,color)}</button>`).join("");
@@ -201,14 +207,18 @@ function renderForm(){
 function clean(id,d){
   if(!d||typeof d!=="object")return null;
   const x=+d.x,y=+d.y;if(!isFinite(x)||!isFinite(y))return null;
-  return{id:String(id),x,y,kind:KSET.has(d.kind)?d.kind:"ball",color:CSET.has(d.color)?d.color:COLORS[0][0],msg:String(d.msg||"").slice(0,140),name:String(d.name||"").slice(0,20),at:+d.at||0};
+  return{id:String(id),x,y,kind:KSET.has(d.kind)?d.kind:"ball",color:CSET.has(d.color)?d.color:RED,name:String(d.name||"").slice(0,20),at:+d.at||0};
 }
+const msgOf=id=>{const m=msgs.get(id);return typeof m==="string"?m.slice(0,140):null};
 function renderTree(){
   $("orns").innerHTML=items.filter(o=>o.id!==myId||!pos).map(o=>
     `<g class="orn${o.id===openId?" hl":""}" data-id="${esc(o.id)}" tabindex="0" role="button" aria-label="${esc((o.name||"朋友")+"的"+kindName(o.kind))}" transform="translate(${o.x} ${o.y})"><circle class="hit" r="16" fill="transparent"/>${shape(o.kind,o.color)}</g>`).join("");
   $("count").textContent=items.length?`· ${items.length} 個裝飾`:"";
-  $("list").innerHTML=items.length?[...items].sort((a,b)=>b.at-a.at).map(o=>
-    `<li tabindex="0" data-id="${esc(o.id)}">${icon(o.kind,o.color)}<div><b>${esc(o.name||"匿名的朋友")}</b><p>${esc(o.msg)}</p></div></li>`).join("")
+  $("listTitle").textContent=isAdmin?"樹上的悄悄話（只有你看得到）":"誰掛了裝飾";
+  $("list").innerHTML=items.length?[...items].sort((a,b)=>b.at-a.at).map(o=>{
+    const m=msgOf(o.id);
+    const body=m!==null?`<p>${esc(m)}</p>`:`<p class="lock">掛了${kindName(o.kind)}，留了一句悄悄話給 Rimi</p>`;
+    return `<li tabindex="0" data-id="${esc(o.id)}">${icon(o.kind,o.color)}<div><b>${esc(o.name||"匿名的朋友")}${o.id===myId?"（你）":""}</b>${body}</div></li>`}).join("")
     :`<li class="empty">還沒有人掛裝飾，來當第一個吧！</li>`;
   renderBubble();
 }
@@ -217,10 +227,12 @@ function renderBubble(){
   const o=items.find(i=>i.id===openId);if(!o)return;
   const b=document.createElement("div");
   b.className="bubble"+(o.y<160?" below":"");
-  b.style.left=Math.min(78,Math.max(22,o.x/4))+"%";b.style.top=(o.y/480*100)+"%";
+  b.style.left=Math.min(78,Math.max(22,o.x/4))+"%";b.style.top=((o.y+34)/514*100)+"%";
   const t=document.createElement("b");t.textContent=(o.name||"匿名的朋友")+" 掛了"+kindName(o.kind);
-  const p=document.createElement("p");p.textContent=o.msg;
-  const s=document.createElement("small");s.textContent=o.at?new Date(o.at).toLocaleString("zh-TW",{month:"long",day:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+  const p=document.createElement("p");const m=msgOf(o.id);
+  if(m!==null){p.textContent=m}else{p.className="lock";p.textContent="留言是悄悄話，只有 Rimi 看得到。"}
+  const s=document.createElement("small");
+  s.textContent=(o.at?new Date(o.at).toLocaleString("zh-TW",{month:"long",day:"numeric",hour:"2-digit",minute:"2-digit"}):"")+(o.id===myId&&!isAdmin?" · 只有你和 Rimi 看得到這句話":"");
   b.append(t,p,s);
   if(isAdmin&&o.id!==myId){const d=document.createElement("button");d.className="btn ghost";d.textContent="移除這個裝飾";d.onclick=e=>{e.stopPropagation();removeDoc(o.id)};b.append(d)}
   $("stage").append(b);
@@ -230,13 +242,14 @@ const setStatus=t=>{$("status").textContent=t};
 async function save(){
   const at=pos||mine;if(!store||!myId||!at)return;
   busy=true;renderForm();setStatus("掛上去中…");
-  const doc={kind,color,x:Math.round(at.x),y:Math.round(at.y),msg:$("msg").value.trim().slice(0,140),name:$("nm").value.trim().slice(0,20),at:Date.now()};
-  try{await store.save(myId,doc);pos=null;openId=myId;setStatus("掛好了！點一下你的裝飾看看。")}
+  const now=Date.now(),text=$("msg").value.trim().slice(0,140);
+  const pub={kind,color,x:Math.round(at.x),y:Math.round(at.y),name:$("nm").value.trim().slice(0,20),at:now};
+  try{await store.save(myId,pub,{msg:text,at:now});msgs.set(myId,text);pos=null;openId=myId;setStatus("掛好了！你的悄悄話已經送給 Rimi。")}
   catch(e){console.error(e);setStatus("存檔失敗，請檢查網路後再試一次。")}
   busy=false;renderForm();renderTree();
 }
 async function removeDoc(id){
-  try{await store.remove(id);if(id===myId)setStatus("已經拿下你的裝飾了。");openId=null;renderTree()}
+  try{await store.remove(id);msgs.delete(id);if(id===myId)setStatus("已經拿下你的裝飾了。");openId=null;renderTree()}
   catch(e){console.error(e);setStatus("移除失敗，請稍後再試。")}
 }
 
@@ -257,31 +270,46 @@ svg.addEventListener("keydown",e=>{const g=e.target.closest(".orn");if(g&&(e.key
 $("list").addEventListener("click",e=>{const li=e.target.closest("[data-id]");if(!li)return;openId=li.dataset.id;renderTree();$("stage").scrollIntoView({behavior:"smooth",block:"center"})});
 $("list").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.click()});
 
+function prefillMine(){
+  if(!mine||pos||$("msg").value)return;
+  kind=mine.kind;color=mine.color;$("nm").value=mine.name;const m=msgOf(myId);if(m)$("msg").value=m;renderPickers();
+}
 function onItems(list){
   items=list.map(([id,d])=>clean(id,d)).filter(Boolean);
   const had=!!mine;mine=items.find(o=>o.id===myId)||null;
-  if(!had&&mine&&!pos&&!$("msg").value){kind=mine.kind;color=mine.color;$("msg").value=mine.msg;$("nm").value=mine.name;renderPickers()}
+  if(!had&&mine)prefillMine();
   $("tip").textContent=items.length?"點一下裝飾，看看是誰掛的":"樹上還空空的，等你來裝飾！";
   renderForm();renderTree();
 }
+function onMsgs(list){
+  for(const [id,d] of list)if(d&&typeof d.msg==="string")msgs.set(String(id),d.msg);
+  prefillMine();renderTree();
+}
 
 // ---------- data: Firebase, or a demo store when not configured ----------
+// ornaments/{uid}: public (kind, colour, position, name). messages/{uid}: private, readable by its author and the admin only.
 async function connectFirebase(cfg,admins){
   const {initializeApp}=await import(`https://www.gstatic.com/firebasejs/${FB}/firebase-app.js`);
   const {getAuth,signInAnonymously,onAuthStateChanged}=await import(`https://www.gstatic.com/firebasejs/${FB}/firebase-auth.js`);
   const fs=await import(`https://www.gstatic.com/firebasejs/${FB}/firebase-firestore.js`);
   const app=initializeApp(cfg),auth=getAuth(app),db=fs.getFirestore(app);
   const uid=await new Promise((res,rej)=>{const off=onAuthStateChanged(auth,u=>{if(u){off();res(u.uid)}});signInAnonymously(auth).catch(rej)});
-  const col=fs.collection(db,"ornaments");
+  const pair=id=>[fs.doc(db,"ornaments",id),fs.doc(db,"messages",id)];
   return{uid,admin:admins.includes(uid),
-    subscribe:(cb,err)=>fs.onSnapshot(col,s=>cb(s.docs.map(d=>[d.id,d.data()])),err),
-    save:(id,d)=>fs.setDoc(fs.doc(db,"ornaments",id),d),
-    remove:id=>fs.deleteDoc(fs.doc(db,"ornaments",id))};
+    subscribe:(cb,err)=>fs.onSnapshot(fs.collection(db,"ornaments"),s=>cb(s.docs.map(d=>[d.id,d.data()])),err),
+    subscribeMessages:(cb,err)=>fs.onSnapshot(fs.collection(db,"messages"),s=>cb(s.docs.map(d=>[d.id,d.data()])),err),
+    myMessage:async()=>{const s=await fs.getDoc(fs.doc(db,"messages",uid));return s.exists()?[[uid,s.data()]]:[]},
+    save:(id,pub,priv)=>{const [o,m]=pair(id),b=fs.writeBatch(db);b.set(o,pub);b.set(m,priv);return b.commit()},
+    remove:id=>{const [o,m]=pair(id),b=fs.writeBatch(db);b.delete(o);b.delete(m);return b.commit()}};
 }
 function demoStore(){
-  const data=new Map([["demo-1",{kind:"bear",color:"#a8693a",x:150,y:330,msg:"聖誕快樂！明年也要一起吃火鍋 🍲",name:"小安",at:Date.now()-3600e3}],["demo-2",{kind:"snow",color:"#f3ecdf",x:236,y:210,msg:"Merry Christmas, Rimi!",name:"Joyce",at:Date.now()-7200e3}],["demo-3",{kind:"gift",color:"#2c6748",x:260,y:350,msg:"禮物在路上了～",name:"阿凱",at:Date.now()-600e3}]]);
-  let cb;const emit=()=>cb&&cb([...data]);
-  return{uid:"demo-me",admin:true,subscribe:c=>{cb=c;setTimeout(emit,100)},save:async(id,d)=>{data.set(id,d);emit()},remove:async id=>{data.delete(id);emit()}};
+  const t=Date.now();
+  const pub=new Map([["demo-1",{kind:"bow",color:"#f4c2cc",x:150,y:330,name:"小安",at:t-3600e3}],["demo-2",{kind:"snow",color:"#f3ecdf",x:236,y:212,name:"Joyce",at:t-7200e3}],["demo-3",{kind:"gift",color:"#b5bd8a",x:262,y:340,name:"阿凱",at:t-600e3}]]);
+  const priv=new Map([["demo-1",{msg:"聖誕快樂！明年也要一起吃火鍋",at:t}],["demo-2",{msg:"Merry Christmas, Rimi!",at:t}],["demo-3",{msg:"禮物在路上了～",at:t}]]);
+  const admin=location.hash==="#admin";let cb,mcb;const emit=()=>{cb&&cb([...pub]);mcb&&mcb([...priv])};
+  return{uid:"demo-me",admin,subscribe:c=>{cb=c;setTimeout(emit,100)},subscribeMessages:c=>{mcb=c;setTimeout(emit,100)},
+    myMessage:async()=>priv.has("demo-me")?[["demo-me",priv.get("demo-me")]]:[],
+    save:async(id,p,m)=>{pub.set(id,p);priv.set(id,m);emit()},remove:async id=>{pub.delete(id);priv.delete(id);emit()}};
 }
 
 renderPickers();renderForm();
@@ -289,15 +317,19 @@ renderPickers();renderForm();
   const timer=setTimeout(()=>{$("tip").textContent="載入有點慢…請稍等，或重新整理頁面。"},10000);
   let cfg=null,admins=[];
   try{const m=await import("./firebase-config.js");cfg=m.firebaseConfig;admins=Array.isArray(m.adminIds)?m.adminIds:[]}catch(e){console.error(e)}
+  let demo=false;
   try{
     if(cfg&&cfg.apiKey&&!cfg.apiKey.startsWith("請")){store=await connectFirebase(cfg,admins)}
-    else{store=demoStore();const n=$("note");n.hidden=false;n.textContent="示範模式：還沒連上 Firebase，掛上的裝飾不會存下來。依照 README 填好 firebase-config.js 就會變成正式版。"}
+    else{store=demoStore();demo=true}
   }catch(e){
     console.error(e);clearTimeout(timer);$("tip").textContent="連不上資料庫，請稍後重新整理。";setStatus("連不上資料庫：如果你是 Rimi，請確認 Firebase 的匿名登入已經開啟。");return;
   }
   myId=store.uid;isAdmin=store.admin;
-  if(location.hash==="#admin"){const a=$("adminBox");a.hidden=false;a.innerHTML=`你的管理者 ID：<code></code>（貼到 firebase-config.js 的 adminIds 和 Firestore 規則裡）`;a.querySelector("code").textContent=myId}
+  if(demo){const n=$("note");n.hidden=false;n.textContent="示範模式：還沒連上 Firebase，掛上的裝飾不會存下來。"+(isAdmin?"現在是管理者看到的畫面（看得到所有留言）。":"網址最後加上 #admin 再重新整理，可以預覽管理者看到的畫面。")}
+  if(location.hash==="#admin"&&!demo){const a=$("adminBox");a.hidden=false;a.innerHTML=isAdmin?"你是管理者，看得到所有人的悄悄話。":`你的管理者 ID：<code></code>（貼到 firebase-config.js 的 adminIds 和 Firestore 規則裡）`;const c=a.querySelector("code");if(c)c.textContent=myId}
   store.subscribe(list=>{clearTimeout(timer);onItems(list)},e=>{console.error(e);clearTimeout(timer);$("tip").textContent="讀取裝飾時出了點問題，請重新整理。"});
+  if(isAdmin)store.subscribeMessages(onMsgs,e=>{console.error(e);setStatus("讀不到留言：請確認 Firestore 規則裡的管理者 ID 跟 firebase-config.js 一樣。")});
+  else store.myMessage().then(onMsgs).catch(e=>console.error(e));
 })();
 </script>
 </body>
