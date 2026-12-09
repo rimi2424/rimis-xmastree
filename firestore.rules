@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /ornaments/{uid} {
+      // 任何人都能看到樹上的裝飾
+      allow read: if true;
+
+      // 每個人只能掛 / 修改自己的那一個裝飾，並檢查內容格式
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['kind', 'color', 'x', 'y', 'msg', 'name', 'at'])
+        && request.resource.data.kind in ['bear', 'gift', 'ball', 'heart', 'snow']
+        && request.resource.data.color is string && request.resource.data.color.size() <= 9
+        && request.resource.data.x is number && request.resource.data.y is number
+        && request.resource.data.msg is string && request.resource.data.msg.size() > 0
+        && request.resource.data.msg.size() <= 140
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20
+        && request.resource.data.at is number;
+
+      // 自己可以拿下自己的；管理者（Rimi）可以移除任何一個
+      // 把下面的 "ADMIN_ID" 換成你的管理者 ID（README 第 4 步）
+      allow delete: if request.auth != null
+        && (request.auth.uid == uid || request.auth.uid in ["ADMIN_ID"]);
+    }
+  }
+}
